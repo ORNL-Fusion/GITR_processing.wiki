@@ -19,8 +19,8 @@ Using a function in make_geom_<file_name>.py, the interior of the device can be 
 ***
 ![Make Geometry Python Guide (4)](https://user-images.githubusercontent.com/111808752/202800825-797ff39c-4ab2-4b17-8dc1-ffe65870d3e5.jpg)
 
-The points are connected as line segments to create a full geometry.
+The points are connected as line segments to create a whole geometry.
 ***
 ![Make Geometry Python Guide (5)](https://user-images.githubusercontent.com/111808752/202801235-b54dc71b-4612-4257-b948-16d385a48e17.jpg)
 
-The final step is defining the materials of the device and diverter. 
+The final step is defining the materials of the device and the target area. 
