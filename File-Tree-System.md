@@ -1,0 +1,1 @@
+In order for GITR to run smoothly, files must be arranged in a certain order. 
