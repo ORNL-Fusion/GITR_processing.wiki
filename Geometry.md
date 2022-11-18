@@ -25,3 +25,4 @@ The points are connected as line segments to create a whole geometry.
 
 Define the material of the target area. These line segments will be the only interactive surfaces recognized by the simulation. They will be capable of reflection and sputtering. The remainder of the wall will not be interactive, and particles that strike those line segments will simply be absorbed and re-sampled. 
 ***
+Once the geometry is complete, convert it into a `.cfg` file using `make_geom_<file_name>.py`. 
