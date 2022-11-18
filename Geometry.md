@@ -20,7 +20,7 @@ The geometry for the target may be contained separately in b2fgmtry or a similar
 ***
 ![Make Geometry Python Guide (8)](https://user-images.githubusercontent.com/111808752/202806597-38114e12-380c-47a9-ac7a-276e557117ff.jpg)
 
-Depending on the fineness of the geometry, the number of points may have to be increased in the divertor area to achieve better statistics in erosion results. `numAddedPoints' is user-defined.
+Depending on the fineness of the geometry, the number of points may have to be increased in the divertor area to achieve better statistics in erosion results. `numAddedPoints` is user-defined. `W_indicesCoarse` is an array of the target (tungsten) while it is coarse. The target will be redefined later as well.
 
 ```ruby
     # Increase Fineness of W Divertor Surface
@@ -59,12 +59,12 @@ Depending on the fineness of the geometry, the number of points may have to be i
 ***
 ![Make Geometry Python Guide (9)](https://user-images.githubusercontent.com/111808752/202806614-eb0166c3-6e75-4f4e-bb9a-18c2f567064b.jpg)
 
-Using a function in `make_geom_<file_name>.py`, the inward direction of each line segment must be defined. This will most likely have to be set manually. The following code will show the original direction of each line segment and 'x' and 'y' are modified to switch the direction of any line segment not pointing inward. 
+Using a function in `make_geom_<file_name>.py`, the inward direction of each line segment must be defined. This will most likely have to be set manually. The following code will show the original direction of each line segment and inDir indices are modified to switch the direction of any line segment not pointing inward. These inDir indices are specific to this example where 0 starts at the top left corner.
 
 ```ruby
     #define interior side of each line segment in the geometry with inDir
     inDir = np.ones(len(r_final))
-    inDir[x:y] = -1
+    inDir[0:20] = inDir[22] = inDir[26:30]  = -1
 
     #populate lines and check that vectors point inward
     #edit lines above so that interior is correctly defined
