@@ -14,9 +14,8 @@ The geometry for the target may be contained separately in b2fgmtry or a similar
     r_right_target, z_right_target, r_left_target, z_left_target = solps.get_target_coordinates(solps_b2fgmtry_targfile)
 
     # Replace wall points with b2fgmtry target points
-    r_final, z_final = gitr.replace_line_segment(r_left_target, z_left_target, r_wall, z_wall)
-    r_final, z_final = gitr.replace_line_segment(r_right_target, z_right_target, r_wall, z_wall)
-    r_final_coarse, z_final_coarse = r_final, z_final
+    r_final_coarse, z_final_coarse = gitr.replace_line_segment(r_left_target, z_left_target, r_wall, z_wall)
+    r_final_coarse, z_final_coarse = gitr.replace_line_segment(r_right_target, z_right_target, r_wall, z_wall)
 ```
 ***
 ![Make Geometry Python Guide (8)](https://user-images.githubusercontent.com/111808752/202806597-38114e12-380c-47a9-ac7a-276e557117ff.jpg)
