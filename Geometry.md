@@ -23,4 +23,4 @@ The points are connected as line segments to create a whole geometry.
 ***
 ![Make Geometry Python Guide (5)](https://user-images.githubusercontent.com/111808752/202801235-b54dc71b-4612-4257-b948-16d385a48e17.jpg)
 
-```The final step is defining the materials of the device and the target area. ```
+"The final step is defining the materials of the device and the target area. "
