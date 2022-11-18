@@ -23,5 +23,5 @@ The points are connected as line segments to create a whole geometry.
 ***
 ![Make Geometry Python Guide (5)](https://user-images.githubusercontent.com/111808752/202801235-b54dc71b-4612-4257-b948-16d385a48e17.jpg)
 
-Define the materials of the device and the target area.
+Define the material of the target area. These line segments will be the only interactive surfaces recognized by the simulation. They will be capable of reflection and sputtering. The remainder of the wall will not be interactive, and particles that strike those line segments will simply be absorbed and re-sampled. 
 ***
