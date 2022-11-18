@@ -1,4 +1,4 @@
-To use a particular 2-D geometry in GITR, it must be processed into a .cfg file. This involves having the points in the correct order, superimposing the diverter geometry over the device geometry, increasing the fineness, defining the inside of the device, converting the points to line segments, and defining the materials of the device and diverter. Most of this work can be done inside ~make_geom_<file_name>.py~. 
+To use a particular 2-D geometry in GITR, it must be processed into a .cfg file. This involves having the points in the correct order, superimposing the diverter geometry over the device geometry, increasing the fineness, defining the inside of the device, converting the points to line segments, and defining the materials of the device and diverter. Most of this work can be done inside `make_geom_<file_name>.py`. 
 ***
 ![Make Geometry Python Guide](https://user-images.githubusercontent.com/111808752/202799285-601afcbe-4482-45bf-86e0-77370b7e846f.jpg)
 
