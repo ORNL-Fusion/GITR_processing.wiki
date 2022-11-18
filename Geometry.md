@@ -2,7 +2,7 @@ To use a particular 2-D geometry in GITR, it must be processed into a `.cfg` fil
 ***
 ![Make Geometry Python Guide (6)](https://user-images.githubusercontent.com/111808752/202806549-947d8aeb-688e-4137-a3a0-b488a23aed20.jpg)
 
-The points provided should be assumed to not be in order. Plot them using a language (MATLAB, Python, etc.) and order them chronologically. Typically, these points are located with the coordinates r and z. `(r,z)`
+The points provided should be assumed to not be in order. Plot them using a language (MATLAB, Python, etc.) and order them chronologically. Typically, these points are located with the coordinates r and z, or `(r,z)`.
 
 ***
 ![Make Geometry Python Guide (7)](https://user-images.githubusercontent.com/111808752/202806571-f6343050-26fa-478d-abdc-17c7b9a9e627.jpg)
