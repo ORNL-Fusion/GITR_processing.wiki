@@ -22,7 +22,7 @@ The points provided should be assumed to not be in order. Plot them using a lang
 ```
 
 ***
-![Make Geometry Python Guide (1)](https://user-images.githubusercontent.com/111808752/203145072-c2a5cb7a-b440-4be2-80fc-54d7082b9f90.jpg)
+![Make Geometry Python Guide (10)](https://user-images.githubusercontent.com/111808752/203157484-24542c49-d269-4843-b0f1-1b4709129275.jpg)
 
 The geometry for the target may be contained separately in b2fgmtry or a similar file. This must be superimposed over the device geometry and stitched together using `make_geom_<file_name>.py`.
 
@@ -35,7 +35,7 @@ The geometry for the target may be contained separately in b2fgmtry or a similar
     r_final_coarse, z_final_coarse = gitr.replace_line_segment(r_right_target, z_right_target, r_wall, z_wall)
 ```
 ***
-![Make Geometry Python Guide (2)](https://user-images.githubusercontent.com/111808752/203145208-51a6f2f2-2950-4bec-b57a-3033ed715ece.jpg)
+![Make Geometry Python Guide (13)](https://user-images.githubusercontent.com/111808752/203159462-6963a9f0-aa99-4d02-9798-690b3d7a02bb.jpg)
 
 Once the divertor geometry has been superimposed, the material of the divertor must be defined. In this case, a portion of the divertor is made out of tungsten while the rest is the same material as the wall. 
 
@@ -45,7 +45,7 @@ Once the divertor geometry has been superimposed, the material of the divertor m
 ```
 
 ***
-![Make Geometry Python Guide (3)](https://user-images.githubusercontent.com/111808752/203145153-d955f69f-7064-42f6-a694-ca2b7a8716d9.jpg)
+![Make Geometry Python Guide (7)](https://user-images.githubusercontent.com/111808752/203157559-47ec5fed-d28e-40c4-9cdf-42494291a859.jpg)
 
 Depending on the fineness of the geometry, the number of points may have to be increased in the divertor area to achieve better statistics in erosion results. `numAddedPoints` is user-defined. `W_indicesCoarse` is an array of the target (tungsten) while it is coarse. The target will be redefined later as well.
 
@@ -98,11 +98,12 @@ Using a function in `make_geom_<file_name>.py`, the inward direction of each lin
     gitr.lines_to_vectors(lines, inDir, 'inDir', plt)
 ```
 ***
-![Make Geometry Python Guide (5)](https://user-images.githubusercontent.com/111808752/203145332-7c7b1634-2382-47a8-b626-7b9e4dc12f4c.jpg)
+![Make Geometry Python Guide (8)](https://user-images.githubusercontent.com/111808752/203157601-2a0f43f7-095b-400f-846c-890098936217.jpg)
 
 The points are connected as line segments to create a whole geometry.
+
 ***
-![Make Geometry Python Guide (6)](https://user-images.githubusercontent.com/111808752/203145346-f2362d07-abf8-470a-b684-287ad73dd189.jpg)
+![Make Geometry Python Guide (9)](https://user-images.githubusercontent.com/111808752/203157659-e8e7d459-962c-4413-a162-f85bb3d62581.jpg)
 
 Define the material of the target area. These line segments will be the only interactive surfaces recognized by the simulation. They will be capable of reflection and sputtering. The remainder of the wall will not be interactive, and particles that strike those line segments will simply be absorbed and re-sampled. 
 
