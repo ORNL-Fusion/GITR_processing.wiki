@@ -1,12 +1,27 @@
 To use a particular 2-D geometry in GITR, it must be processed into a `.cfg` file. This involves having the points in the correct order, superimposing the divertor geometry over the device geometry, increasing the fineness, defining the inside of the device, converting the points to line segments, and defining the materials of the device and divertor. Most of this work can be done inside the user made `make_geom_<file_name>.py`. 
 ***
 Steps:
- 1. Read file: USER INPUT for file type
- 2. Order points: USER INPUT for writing manual indices
+ 1. Read file 
+
+     **USER INPUT for file type**
+
+ 2. Order points 
+
+     **USER INPUT for writing manual indices**
+ 
  3. Replace target points
- 4. Differentiate wall, divertor, and target: USER INPUT for identifying surfaces
- 5. Increase fineness of interactive points: USER INPUT for `numAddedPoints`
- 6. Identify Interior: USER INPUT for creating `inDir`
+ 4. Differentiate wall, divertor, and target
+
+     **USER INPUT for identifying surfaces**
+
+ 5. Increase fineness of interactive points
+
+     **USER INPUT for `numAddedPoints`**
+
+ 6. Identify Interior
+     
+     **USER INPUT for creating `inDir`**
+ 
  7. Create line segments
  8. Define target material
 ***
