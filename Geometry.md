@@ -2,21 +2,23 @@ To use a particular 2-D geometry in GITR, it must be processed into a `.cfg` fil
 ***
 ![Make Geometry Python Guide](https://user-images.githubusercontent.com/111808752/203145037-1611f165-2feb-4e8c-bc92-5c16e0010161.jpg)
 
-The points provided should be assumed to not be in order. Plot them using a language (MATLAB, Python, etc.) and order them chronologically. Typically, these points are located with the coordinates r and z, or `(r,z)`. The following code is for reordering points where there was a duplicate r and z for every point. Other sets of points may be randomized in other ways.
+The points provided should be assumed to not be in order. Plot them using a language (MATLAB, Python, etc.) and order them chronologically. Typically, these points are located with the coordinates r and z, or `(r,z)`. All units should be in meters.
 
 ```ruby
     # order points r and z as determined visually using viz_geom_sasvw.m(make into python)
     # so that they're in spatial order
-    manual_indices = np.zeros(int(122/2), dtype=int)
-    i=1
-    for j in range(1,122):
-        if j%2 == 0:
-            manual_indices[i] = j
-            i+=1
+    manual_indices = np.array(range(2, 8))
+    manual_indices = np.append(manual_indices, range(9, 11))
+    manual_indices = np.append(manual_indices, range(13, 17))
+    manual_indices = np.append(manual_indices, 20)
+    manual_indices = np.append(manual_indices, range(24, 28))
+    manual_indices = np.append(manual_indices, [30, 31, 40])
+    manual_indices = np.append(manual_indices, range(45, 50))
+    manual_indices = np.append(manual_indices, 52)
+    manual_indices = np.append(manual_indices, range(53, 57))
+    manual_indices = np.append(manual_indices, range(60, 64))
 
-    manual_indices = np.append(manual_indices, range(121,160))
-
-    # must convert points into meters once they are ordered
+    # must convert points into meters once they are ordered (All units should be in meters)
     r_wall = r_ogr[manual_indices]/1000 #mm->m
     z_wall = z_ogr[manual_indices]/1000 #mm->m
 ```
