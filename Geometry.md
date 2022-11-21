@@ -1,5 +1,15 @@
 To use a particular 2-D geometry in GITR, it must be processed into a `.cfg` file. This involves having the points in the correct order, superimposing the divertor geometry over the device geometry, increasing the fineness, defining the inside of the device, converting the points to line segments, and defining the materials of the device and divertor. Most of this work can be done inside the user made `make_geom_<file_name>.py`. 
 ***
+Steps:
+ 1. Read file: USER INPUT for file type
+ 2. Order points: USER INPUT for writing manual indices
+ 3. Replace target points
+ 4. Differentiate wall, divertor, and target: USER INPUT for identifying surfaces
+ 5. Increase fineness of interactive points: USER INPUT for `numAddedPoints`
+ 6. Identify Interior: USER INPUT for creating 'inDir'
+ 7. Create line segments
+ 8. Define target material
+***
 Read in your wall geometry from any file. This example has a `.ogr` file type.
 
 ```ruby
@@ -76,7 +86,7 @@ Once the divertor geometry has been superimposed, the material of the divertor m
 ***
 ![Make Geometry Python Guide (7)](https://user-images.githubusercontent.com/111808752/203157559-47ec5fed-d28e-40c4-9cdf-42494291a859.jpg)
 
-Depending on the fineness of the geometry, the number of points may have to be increased in the divertor area to achieve better statistics in erosion results. `numAddedPoints` is user-defined. `W_indicesCoarse` is an array of the target (tungsten) while it is coarse. The target will be redefined later as well.
+Depending on the fineness of the geometry, the number of points may have to be increased in the divertor area to achieve better statistics in erosion results. `numAddedPoints` is user-defined. `W_indicesCoarse` is an array of the target (tungsten) while it is coarse. 
 
 ```ruby
     # Increase Fineness of W Divertor Surface
