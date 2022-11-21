@@ -1,8 +1,35 @@
 To use a particular 2-D geometry in GITR, it must be processed into a `.cfg` file. This involves having the points in the correct order, superimposing the divertor geometry over the device geometry, increasing the fineness, defining the inside of the device, converting the points to line segments, and defining the materials of the device and divertor. Most of this work can be done inside the user made `make_geom_<file_name>.py`. 
 ***
+Read in your wall geometry from any file. This example has a `.ogr` file type.
+
+```ruby
+    # read data in ogr r,z wall geometry from original gemotry file
+    with open(solps_geomfile) as f: solps_geom = f.readlines()[1:]
+    solps_geom[-1] += '\n' # need this for index counting in r,z extraction
+
+    # creates empty matricies for r_ogr and z_ogr
+    r_ogr = z_ogr = np.empty(0)
+    for row in solps_geom:
+        rvalue = float(row.split(' ')[0])
+        r_ogr = np.append(r_ogr, rvalue)
+
+        zvalue = float(row.split(' ')[1][0:-1])
+        z_ogr = np.append(z_ogr, zvalue)
+
+    # creates a closed geometery by putting the first data point at the end
+    r_ogr = np.append(r_ogr, r_ogr[0])
+    z_ogr = np.append(z_ogr, z_ogr[0])
+
+    # save (r_ogr, z_ogr) to a file for easy visualization using viz_geom_sasvw.m
+    with open(solps_rz, 'w') as f:
+        for i in range(0,len(r_ogr)):
+            f.write(str(r_ogr[i]) +' '+ str(z_ogr[i]) +'\n')
+```
+
+***
 ![Make Geometry Python Guide](https://user-images.githubusercontent.com/111808752/203145037-1611f165-2feb-4e8c-bc92-5c16e0010161.jpg)
 
-The points provided should be assumed to not be in order. Plot them using a language (MATLAB, Python, etc.) and order them chronologically. Typically, these points are located with the coordinates r and z, or `(r,z)`. All units should be in meters.
+The points provided by imported file should be assumed to not be in order. Plot them using a language (MATLAB, Python, etc.) and order them chronologically. Typically, these points are located with the coordinates r and z, or `(r,z)`. All units should be in meters.
 
 ```ruby
     # order points r and z as determined visually using viz_geom_sasvw.m(make into python)
