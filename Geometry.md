@@ -7,7 +7,7 @@ Steps:
 
  2. Order points 
 
-     **USER INPUT for writing manual indices**
+     **USER INPUT for writing `manual_indices`**
  
  3. Replace target points
  4. Differentiate wall, divertor, and target
