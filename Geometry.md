@@ -6,7 +6,7 @@ Steps:
  3. Replace target points
  4. Differentiate wall, divertor, and target: USER INPUT for identifying surfaces
  5. Increase fineness of interactive points: USER INPUT for `numAddedPoints`
- 6. Identify Interior: USER INPUT for creating 'inDir'
+ 6. Identify Interior: USER INPUT for creating `inDir`
  7. Create line segments
  8. Define target material
 ***
