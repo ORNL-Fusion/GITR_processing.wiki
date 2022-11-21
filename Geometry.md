@@ -1,11 +1,28 @@
 To use a particular 2-D geometry in GITR, it must be processed into a `.cfg` file. This involves having the points in the correct order, superimposing the divertor geometry over the device geometry, increasing the fineness, defining the inside of the device, converting the points to line segments, and defining the materials of the device and divertor. Most of this work can be done inside the user made `make_geom_<file_name>.py`. 
 ***
-![Make Geometry Python Guide (6)](https://user-images.githubusercontent.com/111808752/202806549-947d8aeb-688e-4137-a3a0-b488a23aed20.jpg)
+![Make Geometry Python Guide](https://user-images.githubusercontent.com/111808752/203145037-1611f165-2feb-4e8c-bc92-5c16e0010161.jpg)
 
-The points provided should be assumed to not be in order. Plot them using a language (MATLAB, Python, etc.) and order them chronologically. Typically, these points are located with the coordinates r and z, or `(r,z)`.
+The points provided should be assumed to not be in order. Plot them using a language (MATLAB, Python, etc.) and order them chronologically. Typically, these points are located with the coordinates r and z, or `(r,z)`. The following code is for reordering points where there was a duplicate r and z for every point. Other sets of points may be randomized in other ways.
+
+```ruby
+    # order points r and z as determined visually using viz_geom_sasvw.m(make into python)
+    # so that they're in spatial order
+    manual_indices = np.zeros(int(122/2), dtype=int)
+    i=1
+    for j in range(1,122):
+        if j%2 == 0:
+            manual_indices[i] = j
+            i+=1
+
+    manual_indices = np.append(manual_indices, range(121,160))
+
+    # must convert points into meters once they are ordered
+    r_wall = r_ogr[manual_indices]/1000 #mm->m
+    z_wall = z_ogr[manual_indices]/1000 #mm->m
+```
 
 ***
-![Make Geometry Python Guide (7)](https://user-images.githubusercontent.com/111808752/202806571-f6343050-26fa-478d-abdc-17c7b9a9e627.jpg)
+![Make Geometry Python Guide (1)](https://user-images.githubusercontent.com/111808752/203145072-c2a5cb7a-b440-4be2-80fc-54d7082b9f90.jpg)
 
 The geometry for the target may be contained separately in b2fgmtry or a similar file. This must be superimposed over the device geometry and stitched together using `make_geom_<file_name>.py`.
 
@@ -18,13 +35,22 @@ The geometry for the target may be contained separately in b2fgmtry or a similar
     r_final_coarse, z_final_coarse = gitr.replace_line_segment(r_right_target, z_right_target, r_wall, z_wall)
 ```
 ***
-![Make Geometry Python Guide (8)](https://user-images.githubusercontent.com/111808752/202806597-38114e12-380c-47a9-ac7a-276e557117ff.jpg)
+![Make Geometry Python Guide (2)](https://user-images.githubusercontent.com/111808752/203145208-51a6f2f2-2950-4bec-b57a-3033ed715ece.jpg)
+
+Once the divertor geometry has been superimposed, the material of the divertor must be defined. In this case, a portion of the divertor is made out of tungsten while the rest is the same material as the wall. 
+
+```ruby
+    # Define Tungsten surface in divertor
+    W_indicesCoarse = np.array(range(21,29))
+```
+
+***
+![Make Geometry Python Guide (3)](https://user-images.githubusercontent.com/111808752/203145153-d955f69f-7064-42f6-a694-ca2b7a8716d9.jpg)
 
 Depending on the fineness of the geometry, the number of points may have to be increased in the divertor area to achieve better statistics in erosion results. `numAddedPoints` is user-defined. `W_indicesCoarse` is an array of the target (tungsten) while it is coarse. The target will be redefined later as well.
 
 ```ruby
     # Increase Fineness of W Divertor Surface
-    W_indicesCoarse = np.array(range(30,45))
     
     #set number of added points in a line segment to be proportional to the length of the segment
     rSurfCoarse = r_final[W_indicesCoarse]
@@ -57,7 +83,7 @@ Depending on the fineness of the geometry, the number of points may have to be i
     W_indices = np.array(range(W_indicesCoarse[0], W_indicesCoarse[-1]+numAddedPoints))
 ```
 ***
-![Make Geometry Python Guide (9)](https://user-images.githubusercontent.com/111808752/202806614-eb0166c3-6e75-4f4e-bb9a-18c2f567064b.jpg)
+![Make Geometry Python Guide (4)](https://user-images.githubusercontent.com/111808752/203145293-cc71171c-cf7d-470e-80ff-664fd33016a8.jpg)
 
 Using a function in `make_geom_<file_name>.py`, the inward direction of each line segment must be defined. This will most likely have to be set manually. The following code will show the original direction of each line segment and inDir indices are modified to switch the direction of any line segment not pointing inward. These inDir indices are specific to this example where 0 starts at the top left corner.
 
@@ -72,11 +98,11 @@ Using a function in `make_geom_<file_name>.py`, the inward direction of each lin
     gitr.lines_to_vectors(lines, inDir, 'inDir', plt)
 ```
 ***
-![Make Geometry Python Guide (10)](https://user-images.githubusercontent.com/111808752/202806711-af419a30-6105-4b2d-bbda-44e5ecc09371.jpg)
+![Make Geometry Python Guide (5)](https://user-images.githubusercontent.com/111808752/203145332-7c7b1634-2382-47a8-b626-7b9e4dc12f4c.jpg)
 
 The points are connected as line segments to create a whole geometry.
 ***
-![Make Geometry Python Guide (11)](https://user-images.githubusercontent.com/111808752/202806722-b0b156ea-d3c1-454a-9e70-2540585cacd5.jpg)
+![Make Geometry Python Guide (6)](https://user-images.githubusercontent.com/111808752/203145346-f2362d07-abf8-470a-b684-287ad73dd189.jpg)
 
 Define the material of the target area. These line segments will be the only interactive surfaces recognized by the simulation. They will be capable of reflection and sputtering. The remainder of the wall will not be interactive, and particles that strike those line segments will simply be absorbed and re-sampled. 
 
