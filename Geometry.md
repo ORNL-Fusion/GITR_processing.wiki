@@ -3,36 +3,38 @@ To use a particular 2-D geometry in GITR, it must be processed into a `.cfg` fil
 Steps:
  1. Read file 
 
-     **USER INPUT for file type**
+     **USER INPUT for reading in wall geometry file type**
 
  2. Order points 
 
      **USER INPUT for writing `manual_indices`**
  
- 3. Replace target points
+ 3. Replace divertor target points on the wall with the corresponding points from b2fgmtry
  4. Differentiate wall, divertor, and target
 
-     **USER INPUT for identifying surfaces**
+     **USER INPUT for identifying interactive surfaces by defining `W_indices_coarse`**
 
- 5. Increase fineness of interactive points
+ 5. Increase the fineness of interactive surface points
 
      **USER INPUT for `numAddedPoints`**
 
- 6. Identify Interior
+ 6. Identify interior
      
      **USER INPUT for creating `inDir`**
  
  7. Create line segments
  8. Define target material
+
+     **USER INPUT for defining `Z`**
 ***
 Read in your wall geometry from any file. This example has a `.ogr` file type.
 
 ```ruby
-    # read data in ogr r,z wall geometry from original gemotry file
+    # read data in ogr r,z wall geometry from original geometry file
     with open(solps_geomfile) as f: solps_geom = f.readlines()[1:]
     solps_geom[-1] += '\n' # need this for index counting in r,z extraction
 
-    # creates empty matricies for r_ogr and z_ogr
+    # populate matrices for r_ogr and z_ogr
     r_ogr = z_ogr = np.empty(0)
     for row in solps_geom:
         rvalue = float(row.split(' ')[0])
@@ -41,11 +43,11 @@ Read in your wall geometry from any file. This example has a `.ogr` file type.
         zvalue = float(row.split(' ')[1][0:-1])
         z_ogr = np.append(z_ogr, zvalue)
 
-    # creates a closed geometery by putting the first data point at the end
+    # creates a closed geometry by putting the first data point at the end
     r_ogr = np.append(r_ogr, r_ogr[0])
     z_ogr = np.append(z_ogr, z_ogr[0])
 
-    # save (r_ogr, z_ogr) to a file for easy visualization using viz_geom_sasvw.m
+    # save (r_ogr, z_ogr) to a file for easy visualization using viz_geom.m or similar visualization script
     with open(solps_rz, 'w') as f:
         for i in range(0,len(r_ogr)):
             f.write(str(r_ogr[i]) +' '+ str(z_ogr[i]) +'\n')
@@ -54,7 +56,7 @@ Read in your wall geometry from any file. This example has a `.ogr` file type.
 ***
 ![Make Geometry Python Guide](https://user-images.githubusercontent.com/111808752/203145037-1611f165-2feb-4e8c-bc92-5c16e0010161.jpg)
 
-The points provided by imported file should be assumed to not be in order. Plot them using a language (MATLAB, Python, etc.) and order them chronologically. Typically, these points are located with the coordinates r and z, or `(r,z)`. All units should be in meters.
+The points provided by the imported file should be assumed to not be in order. Plot them using `viz_geom.m` or a similar script in any language (MATLAB, Python, etc.) and order them chronologically. Typically, these points are located with the coordinates r and z, or `(r,z)`. All units should be in meters.
 
 ```ruby
     # order points r and z as determined visually using viz_geom_sasvw.m(make into python)
@@ -95,20 +97,20 @@ Once the divertor geometry has been superimposed, the material of the divertor m
 
 ```ruby
     # Define Tungsten surface in divertor
-    W_indicesCoarse = np.array(range(21,29))
+    W_indices_coarse = np.array(range(21,29))
 ```
 
 ***
 ![Make Geometry Python Guide (7)](https://user-images.githubusercontent.com/111808752/203157559-47ec5fed-d28e-40c4-9cdf-42494291a859.jpg)
 
-Depending on the fineness of the geometry, the number of points may have to be increased in the divertor area to achieve better statistics in erosion results. `numAddedPoints` is user-defined. `W_indicesCoarse` is an array of the target (tungsten) while it is coarse. 
+Depending on the fineness of the geometry, the number of points may have to be increased in the divertor area to achieve better statistics in erosion results. `numAddedPoints` is user-defined. `W_indices_coarse` is an array of the target (tungsten) while it is coarse. 
 
 ```ruby
     # Increase Fineness of W Divertor Surface
     
     #set number of added points in a line segment to be proportional to the length of the segment
-    rSurfCoarse = r_final[W_indicesCoarse]
-    zSurfCoarse = z_final[W_indicesCoarse]
+    rSurfCoarse = r_final[W_indices_coarse]
+    zSurfCoarse = z_final[W_indices_coarse]
     dist = np.sqrt((rSurfCoarse[:-1]-rSurfCoarse[1:])**2 + (zSurfCoarse[:-1]-zSurfCoarse[1:])**2)
     totalDist = np.sum(dist)
     addedPoints = numAddedPoints*dist/totalDist
@@ -134,7 +136,7 @@ Depending on the fineness of the geometry, the number of points may have to be i
         zSurfFine = np.append(zSurfFine,zSurfCoarse[i+1])
     
     r_final, z_final = gitr.replace_line_segment(rSurfFine, zSurfFine, r_final, z_final)
-    W_indices = np.array(range(W_indicesCoarse[0], W_indicesCoarse[-1]+numAddedPoints))
+    W_indices_fine = np.array(range(W_indices_coarse[0], W_indices_coarse[-1]+numAddedPoints))
 ```
 ***
 ![Make Geometry Python Guide (4)](https://user-images.githubusercontent.com/111808752/203145293-cc71171c-cf7d-470e-80ff-664fd33016a8.jpg)
@@ -165,8 +167,8 @@ Define the material of the target area. These line segments will be the only int
     #define the divertor target segments, targ_indices, a material and an interactive surface
     Z = np.zeros(len(r_final))
     surfaces = np.zeros(len(r_final))
-    Z[W_indices] = 74;
-    surfaces[W_indices] = 1;
+    Z[W_indices_fine] = 74;
+    surfaces[W_indices_fine] = 1;
 ```
 ***
 Once the geometry is complete, convert it into a `.cfg` file using `make_geom_<file_name>.py`. 
