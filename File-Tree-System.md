@@ -4,7 +4,7 @@ In order for GITR to run smoothly, files must be arranged in a certain order.
 
 ***
 
-![GITR Instruction Guide (2)](https://user-images.githubusercontent.com/111808752/204358381-41f41684-ae29-4cfb-9c22-627665464ac4.png)
+![GITR Instruction Guide (3)](https://user-images.githubusercontent.com/111808752/204376795-585b6af0-bb58-4305-999a-e19cb786ef02.png)
 
 ***
 ![GITR Instruction Guide (3)](https://user-images.githubusercontent.com/111808752/204358399-2d12bb8d-1e0f-4e18-b81f-17806eecee08.png)
