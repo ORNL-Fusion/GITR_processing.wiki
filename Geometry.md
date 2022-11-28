@@ -43,7 +43,7 @@ Requires **USER INPUT** to properly extract numpy arrays for r and z:
         r_original = np.append(r_original, rvalue)
 
         zvalue = float(row.split(' ')[1][0:-1])
-        z_original = np.append(z_original, value)
+        z_original = np.append(z_original, zvalue)
 ```
 
 ***
@@ -70,8 +70,8 @@ Requires **USER INPUT** to define `manual_indices`:
     manual_indices = np.append(manual_indices, 2))
 
     # ensure all units are in meters
-    r_wall = r_ogr[manual_indices]/1000 #mm->m
-    z_wall = z_ogr[manual_indices]/1000 #mm->m
+    r_wall = r_original[manual_indices]/1000 #mm->m
+    z_wall = z_original[manual_indices]/1000 #mm->m
 ```
 
 ***
@@ -112,8 +112,8 @@ Requires no user editing for this section. However, the user must define `numAdd
     # Increase Fineness of W Divertor Surface
     
     #set number of added points in a line segment to be proportional to the length of the segment
-    rSurfCoarse = r_final[W_indices_coarse]
-    zSurfCoarse = z_final[W_indices_coarse]
+    rSurfCoarse = r_final_coarse[W_indices_coarse]
+    zSurfCoarse = z_final_coarse[W_indices_coarse]
     dist = np.sqrt((rSurfCoarse[:-1]-rSurfCoarse[1:])**2 + (zSurfCoarse[:-1]-zSurfCoarse[1:])**2)
     totalDist = np.sum(dist)
     addedPoints = numAddedPoints*dist/totalDist
@@ -138,7 +138,7 @@ Requires no user editing for this section. However, the user must define `numAdd
         rSurfFine = np.append(rSurfFine,rSurfCoarse[i+1])
         zSurfFine = np.append(zSurfFine,zSurfCoarse[i+1])
     
-    r_final, z_final = gitr.replace_line_segment(rSurfFine, zSurfFine, r_final, z_final)
+    r_final, z_final = gitr.replace_line_segment(rSurfFine, zSurfFine, r_final_coarse, z_final_coarse)
     W_indices_fine = np.array(range(W_indices_coarse[0], W_indices_coarse[-1]+numAddedPoints))
 ```
 ***
