@@ -28,29 +28,28 @@ Steps:
      **USER INPUT for defining `Z`**
 ***
 Read in your wall geometry from any file. This example has a `.ogr` file type.
-
+Requires user editing to properly extract numpy arrays for r and z: 
 ```ruby
     # read data in ogr r,z wall geometry from original geometry file
     with open(solps_geomfile) as f: solps_geom = f.readlines()[1:]
     solps_geom[-1] += '\n' # need this for index counting in r,z extraction
 
     # populate matrices for r_ogr and z_ogr
-    r_ogr = z_ogr = np.empty(0)
+    r_original = z_original = np.empty(0)
     for row in solps_geom:
         rvalue = float(row.split(' ')[0])
-        r_ogr = np.append(r_ogr, rvalue)
+        r_original = np.append(r_original, rvalue)
 
         zvalue = float(row.split(' ')[1][0:-1])
-        z_ogr = np.append(z_ogr, zvalue)
+        z_original = np.append(z_original, value)
+```
 
-    # creates a closed geometry by putting the first data point at the end
-    r_ogr = np.append(r_ogr, r_ogr[0])
-    z_ogr = np.append(z_ogr, z_ogr[0])
-
-    # save (r_ogr, z_ogr) to a file for easy visualization using viz_geom.m or similar visualization script
-    with open(solps_rz, 'w') as f:
-        for i in range(0,len(r_ogr)):
-            f.write(str(r_ogr[i]) +' '+ str(z_ogr[i]) +'\n')
+Recommended addition that requires no user editing:
+```ruby
+    # save (r_original, z_original) to a file for easy visualization using viz_geom.m or similar visualization script
+    with open(rz_original, 'w') as f:
+        for i in range(0,len(r_original)):
+            f.write(str(r_original[i]) +' '+ str(z_original[i]) +'\n')
 ```
 
 ***
@@ -59,8 +58,7 @@ Read in your wall geometry from any file. This example has a `.ogr` file type.
 The points provided by the imported file should be assumed to not be in order. Plot them using `viz_geom.m` or a similar script in any language (MATLAB, Python, etc.) and order them chronologically. Typically, these points are located with the coordinates r and z, or `(r,z)`. All units should be in meters.
 
 ```ruby
-    # order points r and z as determined visually using viz_geom_sasvw.m(make into python)
-    # so that they're in spatial order
+    # order points r and z as determined visually using viz_geom.m or a similar plotting script
     manual_indices = np.array(range(2, 8))
     manual_indices = np.append(manual_indices, range(9, 11))
     manual_indices = np.append(manual_indices, range(13, 17))
@@ -71,6 +69,9 @@ The points provided by the imported file should be assumed to not be in order. P
     manual_indices = np.append(manual_indices, 52)
     manual_indices = np.append(manual_indices, range(53, 57))
     manual_indices = np.append(manual_indices, range(60, 64))
+
+    # create a closed geometry by putting the first data point at the end
+    manual_indices = np.append(manual_indices, 2))
 
     # must convert points into meters once they are ordered (All units should be in meters)
     r_wall = r_ogr[manual_indices]/1000 #mm->m
