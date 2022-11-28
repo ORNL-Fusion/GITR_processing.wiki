@@ -12,8 +12,5 @@ In order for GITR to run smoothly, files must be arranged in a certain order.
 ![GITR Instruction Guide (6)](https://user-images.githubusercontent.com/111808752/204358434-13bc035a-f0fa-498b-9b5a-e3165b2ce704.png)
 
 ***
-![GITR Instruction Guide (7)](https://user-images.githubusercontent.com/111808752/204358443-b17535c8-a45f-4949-8381-84cfa07485a2.png)
-
-***
 ![GITR Instruction Guide (8)](https://user-images.githubusercontent.com/111808752/204358449-755ac57f-baf8-4267-b797-3958522138d7.png)
 
