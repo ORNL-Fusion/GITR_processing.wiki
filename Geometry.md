@@ -46,7 +46,8 @@ Requires **USER INPUT** to properly extract numpy arrays for r and z:
         z_original = np.append(z_original, value)
 ```
 
-Recommended addition that requires no user editing:
+Recommended addition that requires no user input:
+
 ```ruby
     # save (r_original, z_original) to a file for easy visualization using viz_geom.m or similar visualization script
     with open(rz_original, 'w') as f:
@@ -58,6 +59,8 @@ Recommended addition that requires no user editing:
 ![Make Geometry Python Guide](https://user-images.githubusercontent.com/111808752/203145037-1611f165-2feb-4e8c-bc92-5c16e0010161.jpg)
 
 The points provided by the imported file should be assumed to not be in order. Plot them using `viz_geom.m` or a similar script in any language (MATLAB, Python, etc.) and order them chronologically. Typically, these points are located with the coordinates r and z, or `(r,z)`. All units should be in meters.
+
+Requires **USER INPUT** to define `manual_indices`:
 
 ```ruby
     # order points r and z as determined visually using viz_geom.m or a similar plotting script
@@ -75,7 +78,7 @@ The points provided by the imported file should be assumed to not be in order. P
     # create a closed geometry by putting the first data point at the end
     manual_indices = np.append(manual_indices, 2))
 
-    # must convert points into meters once they are ordered (All units should be in meters)
+    # ensure all units are in meters
     r_wall = r_ogr[manual_indices]/1000 #mm->m
     z_wall = z_ogr[manual_indices]/1000 #mm->m
 ```
@@ -83,7 +86,9 @@ The points provided by the imported file should be assumed to not be in order. P
 ***
 ![Make Geometry Python Guide (10)](https://user-images.githubusercontent.com/111808752/203157484-24542c49-d269-4843-b0f1-1b4709129275.jpg)
 
-The geometry for the target may be contained separately in b2fgmtry or a similar file. This must be superimposed over the device geometry and stitched together using `make_geom_<file_name>.py`.
+The geometry for the target may be contained separately in b2fgmtry or a similar file. This must be superimposed over the device geometry and stitched together using `gitr.py`.
+
+Requires no user input. 
 
 ```ruby
    #get target geometry from b2fgmtry (SOLPS) and stitch to wall geometry
@@ -96,7 +101,9 @@ The geometry for the target may be contained separately in b2fgmtry or a similar
 ***
 ![Make Geometry Python Guide (13)](https://user-images.githubusercontent.com/111808752/203159462-6963a9f0-aa99-4d02-9798-690b3d7a02bb.jpg)
 
-Once the divertor geometry has been superimposed, the material of the divertor must be defined. In this case, a portion of the divertor is made out of tungsten while the rest is the same material as the wall. 
+Once the divertor geometry has been superimposed, the material of the divertor must be defined. This is how surface tiles are defined, which are line segments capable of self-sputtering and tracking erosion and redeposition. The output information for these segments will appear in `surface.nc` after running GITR. In this case, a portion of the divertor is made out of tungsten while the rest is the same material as the wall. 
+
+Requires **USER INPUT** to choose surface tiles:
 
 ```ruby
     # Define Tungsten surface in divertor
@@ -106,7 +113,9 @@ Once the divertor geometry has been superimposed, the material of the divertor m
 ***
 ![Make Geometry Python Guide (7)](https://user-images.githubusercontent.com/111808752/203157559-47ec5fed-d28e-40c4-9cdf-42494291a859.jpg)
 
-Depending on the fineness of the geometry, the number of points may have to be increased in the divertor area to achieve better statistics in erosion results. `numAddedPoints` is user-defined. `W_indices_coarse` is an array of the target (tungsten) while it is coarse. 
+Depending on the fineness of the geometry, the number of points may have to be increased in the divertor area to achieve better statistics in erosion results. `numAddedPoints` is the number of additional points to be added. `W_indices_coarse` is an array of the target (tungsten) while it is coarse. 
+
+Requires no user editing for this section. However, the user must define `numAddedPoints` in the `setup.py` script. 
 
 ```ruby
     # Increase Fineness of W Divertor Surface
@@ -144,37 +153,46 @@ Depending on the fineness of the geometry, the number of points may have to be i
 ***
 ![Make Geometry Python Guide (4)](https://user-images.githubusercontent.com/111808752/203145293-cc71171c-cf7d-470e-80ff-664fd33016a8.jpg)
 
-Using a function in `make_geom_<file_name>.py`, the inward direction of each line segment must be defined. This will most likely have to be set manually. The following code will show the original direction of each line segment and inDir indices are modified to switch the direction of any line segment not pointing inward. These inDir indices are specific to this example where 0 starts at the top left corner.
+Using a function in `gitr.py`, the inward direction of each line segment must be defined. This will most likely have to be set manually. The following code will show the original direction of each line segment and inDir indices are modified to switch the direction of any line segment not pointing inward. These inDir indices are specific to this example where 0 starts at the top left corner.
+
+Requires **USER INPUT** to set `inDir` for some indices to -1:
 
 ```ruby
     #define interior side of each line segment in the geometry with inDir
     inDir = np.ones(len(r_final))
-    inDir[0:20] = inDir[22] = inDir[26:30]  = -1
+    inDir[0:20] = inDir[22] = inDir[26:30] = -1
+```
 
+***
+![Make Geometry Python Guide (8)](https://user-images.githubusercontent.com/111808752/203157601-2a0f43f7-095b-400f-846c-890098936217.jpg)
+
+The points are connected as line segments to create a whole geometry.
+
+```ruby
     #populate lines and check that vectors point inward
     #edit lines above so that interior is correctly defined
     lines = gitr.gitr_lines_from_points(r_final, z_final)
     gitr.lines_to_vectors(lines, inDir, 'inDir', plt)
 ```
-***
-![Make Geometry Python Guide (8)](https://user-images.githubusercontent.com/111808752/203157601-2a0f43f7-095b-400f-846c-890098936217.jpg)
-
-The points are connected as line segments to create a whole geometry.
 
 ***
 ![Make Geometry Python Guide (9)](https://user-images.githubusercontent.com/111808752/203157659-e8e7d459-962c-4413-a162-f85bb3d62581.jpg)
 
 Define the material of the target area. These line segments will be the only interactive surfaces recognized by the simulation. They will be capable of reflection and sputtering. The remainder of the wall will not be interactive, and particles that strike those line segments will simply be absorbed and re-sampled. 
 
+Requires no user editing for this section. However, the user must define the element for the surface tiles as `surface_Z` in the `setup.py` script. 
+
 ```ruby
     #define the divertor target segments, targ_indices, a material and an interactive surface
     Z = np.zeros(len(r_final))
     surfaces = np.zeros(len(r_final))
-    Z[W_indices_fine] = 74;
+    Z[W_indices_fine] = surface_Z;
     surfaces[W_indices_fine] = 1;
 ```
 ***
-Once the geometry is complete, convert it into a `.cfg` file using `make_geom_<file_name>.py`. 
+Once the geometry is complete, convert it into a `.cfg` file using `gitr.py`. 
+
+Requires no user input. 
 
 ```ruby
     #populate geometry input file to GITR
