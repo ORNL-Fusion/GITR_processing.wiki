@@ -46,15 +46,6 @@ Requires **USER INPUT** to properly extract numpy arrays for r and z:
         z_original = np.append(z_original, value)
 ```
 
-Recommended addition that requires no user input:
-
-```ruby
-    # save (r_original, z_original) to a file for easy visualization using viz_geom.m or similar visualization script
-    with open(rz_original, 'w') as f:
-        for i in range(0,len(r_original)):
-            f.write(str(r_original[i]) +' '+ str(z_original[i]) +'\n')
-```
-
 ***
 ![Make Geometry Python Guide](https://user-images.githubusercontent.com/111808752/203145037-1611f165-2feb-4e8c-bc92-5c16e0010161.jpg)
 
