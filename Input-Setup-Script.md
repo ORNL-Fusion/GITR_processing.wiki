@@ -1,4 +1,4 @@
-A python script is used to create the .nc files needed to run GITR. The following is an example script. 
+A python script is used to create the .nc files needed to run GITR. The following is the template script. 
 
 ```ruby 
 import sys, os
