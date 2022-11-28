@@ -166,7 +166,7 @@ Requires **USER INPUT** to set `inDir` for some indices to -1:
 ***
 ![Make Geometry Python Guide (8)](https://user-images.githubusercontent.com/111808752/203157601-2a0f43f7-095b-400f-846c-890098936217.jpg)
 
-The points are connected as line segments to create a whole geometry.
+The points are connected as line segments to create a whole geometry. This step also plots the inward direction, so this step and the previous one should be performed iteratively to affirm that `inDir` is properly defined. 
 
 ```ruby
     #populate lines and check that vectors point inward
