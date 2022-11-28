@@ -88,7 +88,7 @@ Requires **USER INPUT** to define `manual_indices`:
 
 The geometry for the target may be contained separately in b2fgmtry or a similar file. This must be superimposed over the device geometry and stitched together using `gitr.py`.
 
-Requires no user input. 
+Requires no user input: 
 
 ```ruby
    #get target geometry from b2fgmtry (SOLPS) and stitch to wall geometry
@@ -115,7 +115,7 @@ Requires **USER INPUT** to choose surface tiles:
 
 Depending on the fineness of the geometry, the number of points may have to be increased in the divertor area to achieve better statistics in erosion results. `numAddedPoints` is the number of additional points to be added. `W_indices_coarse` is an array of the target (tungsten) while it is coarse. 
 
-Requires no user editing for this section. However, the user must define `numAddedPoints` in the `setup.py` script. 
+Requires no user editing for this section. However, the user must define `numAddedPoints` in the `setup.py` script: 
 
 ```ruby
     # Increase Fineness of W Divertor Surface
@@ -180,7 +180,7 @@ The points are connected as line segments to create a whole geometry.
 
 Define the material of the target area. These line segments will be the only interactive surfaces recognized by the simulation. They will be capable of reflection and sputtering. The remainder of the wall will not be interactive, and particles that strike those line segments will simply be absorbed and re-sampled. 
 
-Requires no user editing for this section. However, the user must define the element for the surface tiles as `surface_Z` in the `setup.py` script. 
+Requires no user editing for this section. However, the user must define the element for the surface tiles as `surface_Z` in the `setup.py` script: 
 
 ```ruby
     #define the divertor target segments, targ_indices, a material and an interactive surface
@@ -192,7 +192,7 @@ Requires no user editing for this section. However, the user must define the ele
 ***
 Once the geometry is complete, convert it into a `.cfg` file using `gitr.py`. 
 
-Requires no user input. 
+Requires no user input: 
 
 ```ruby
     #populate geometry input file to GITR
