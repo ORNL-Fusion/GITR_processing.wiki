@@ -27,8 +27,10 @@ Steps:
 
      **USER INPUT for defining `Z`**
 ***
+
 Read in your wall geometry from any file. This example has a `.ogr` file type.
-Requires user editing to properly extract numpy arrays for r and z: 
+
+Requires **USER INPUT** to properly extract numpy arrays for r and z: 
 ```ruby
     # read data in ogr r,z wall geometry from original geometry file
     with open(solps_geomfile) as f: solps_geom = f.readlines()[1:]
