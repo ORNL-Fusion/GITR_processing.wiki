@@ -47,6 +47,15 @@ Requires **USER INPUT** to properly extract numpy arrays for r and z:
 ```
 
 ***
+
+To visualize the order of the points, save the points in a `.txt` or `.m` file to be visualized in another script. 
+
+```ruby
+    with open(solps_rz, 'w') as f:
+        for i in range(0,len(r_original)):
+            f.write(str(r_original[i]) +' '+ str(z_original[i]) +'\n')
+```
+***
 ![Make Geometry Python Guide](https://user-images.githubusercontent.com/111808752/203145037-1611f165-2feb-4e8c-bc92-5c16e0010161.jpg)
 
 The points provided by the imported file should be assumed to not be in order. Plot them using `viz_geom.m` or a similar script in any language (MATLAB, Python, etc.) and order them chronologically. Typically, these points are located with the coordinates r and z, or `(r,z)`. All units should be in meters.
