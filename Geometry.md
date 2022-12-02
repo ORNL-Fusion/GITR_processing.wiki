@@ -84,7 +84,7 @@ Requires **USER INPUT** to define `manual_indices`:
 ```
 
 ***
-![Make Geometry Python Guide (10)](https://user-images.githubusercontent.com/111808752/203157484-24542c49-d269-4843-b0f1-1b4709129275.jpg)
+![Make Geometry Python Guide](https://user-images.githubusercontent.com/111808752/205382858-3b502f52-dc50-45c6-afea-9742cd099d08.png)
 
 The geometry for the target may be contained separately in b2fgmtry or a similar file. This must be superimposed over the device geometry and stitched together using `gitr.py`.
 
