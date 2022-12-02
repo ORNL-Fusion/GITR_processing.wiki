@@ -57,22 +57,3 @@ make_ParticleSource_<example>.simple2D(nP = int(1e4), \
 
 shutil.move('particleSource.nc', '../input/particleSource.nc')
 ```
-
-***
-A `dakota` file is needed to process solps outputs for GITR. The setup script must first be run without creating `dakota` and failed. Then, the following code can be put in a text editor and saved as a `.sh` file in the `assets` folder. The `rmin`, `rmax`, `numr`, `zmin`, `zmax`, and `numz` must be changed to fit your example. 
-
-```ruby
-~/solps-iter-data/build/xsolps-iter-data -task=get_gitr -rmin=1.0 -rmax=2.4 -numr=500 -zmin=-1.4 -zmax=1.4 -numz=1000 -solps_geometry=assets/b2fgmtry -solps_state=assets/b2fstate -left_target=assets/rightTargOutput -right_target=assets/leftTargOutput -result=assets/result -dakota_result=assets/dakota
-```
-
-***
-The function `solps.readEquilibrium` is used to create the magnetic field with the `b2fstate` file and a `<B_feild>.eq` file.
-
-![GITR Instruction Guide](https://user-images.githubusercontent.com/111808752/204368214-25be3929-c5dc-4f0b-b552-6248560512de.png)
-
-***
-The `solps.process_solps_output_for_gitr` functions imports the following plasma parameters that can be used by GITR.
-
-![GITR Instruction Guide (2)](https://user-images.githubusercontent.com/111808752/204371338-070c1d3e-c2f4-42a8-ae25-691eb9cc6bc6.png)
-
-
