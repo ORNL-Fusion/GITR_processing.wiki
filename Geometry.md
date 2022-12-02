@@ -101,7 +101,7 @@ Requires no user input:
     r_final_coarse, z_final_coarse = gitr.replace_line_segment(r_right_target, z_right_target, r_wall, z_wall)
 ```
 ***
-![Make Geometry Python Guide (13)](https://user-images.githubusercontent.com/111808752/203159462-6963a9f0-aa99-4d02-9798-690b3d7a02bb.jpg)
+![Make Geometry Python Guide](https://user-images.githubusercontent.com/111808752/205383854-398579a2-473a-4fd9-a8cb-94dd43c61c6f.jpg)
 
 Once the divertor geometry has been superimposed, the material of the divertor must be defined. This is how surface tiles are defined, which are line segments capable of self-sputtering and tracking erosion and redeposition. The output information for these segments will appear in `surface.nc` after running GITR. In this case, a portion of the divertor is made out of tungsten while the rest is the same material as the wall. 
 
