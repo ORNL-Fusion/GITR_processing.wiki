@@ -1,1 +1,1 @@
-Anything unclear or inaccurate? Please let us know at [ecrouse3@vols.utk.edu](mailto:ecrouse3@vols.utk.edu)
+Anything unclear or inaccurate? Please let us know by creating an Issue in the GitHub Issues Tab. 
