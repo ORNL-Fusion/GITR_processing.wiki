@@ -32,9 +32,7 @@ shutil.move('bField.nc', '../input/bField.nc')
 
 shutil.move('profiles.nc', '../input/profiles.nc')
 
-'''
 make_ParticleSource_<example>.point_source(nP = int(2e2))
-'''
 
 make_ParticleSource_<example>.simple2D(nP = int(1e4), \
                                     geom = '../input/gitrGeometry.cfg', \
