@@ -9,7 +9,7 @@ import solps
 import make_geom_<example>
 import make_ParticleSource_<example>
 
-nP = int(1e10)
+nP = int(1e3)
 r,z, rW,zW, rCoarse, zCoarse, addedPoints = make_geom_<example>.<example_name>(gitr_geometry_filename='gitrGeometry.cfg', \
                                     solps_geomfile = 'assets/<solps_geomfile>.ogr', \
                                     solps_targfile = 'assets/b2fgmtry', \
