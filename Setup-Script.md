@@ -9,6 +9,7 @@ import solps
 import make_geom_<example>
 import make_ParticleSource_<example>
 
+nP = int(1e10)
 r,z, rW,zW, rCoarse, zCoarse, addedPoints = make_geom_<example>.<example_name>(gitr_geometry_filename='gitrGeometry.cfg', \
                                     solps_geomfile = 'assets/<solps_geomfile>.ogr', \
                                     solps_targfile = 'assets/b2fgmtry', \
@@ -32,9 +33,9 @@ shutil.move('bField.nc', '../input/bField.nc')
 
 shutil.move('profiles.nc', '../input/profiles.nc')
 
-make_ParticleSource_<example>.point_source(nP = int(2e2))
+make_ParticleSource_<example>.point_source(nP)
 
-make_ParticleSource_<example>.simple2D(nP = int(1e4), \
+make_ParticleSource_<example>.simple2D(nP, \
                                     geom = '../input/gitrGeometry.cfg', \
                                     targFile = 'assets/rightTargOutput', \
                                     wallFile = 'assets/gitr_rz.txt', \
