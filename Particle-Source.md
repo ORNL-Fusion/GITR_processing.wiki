@@ -27,10 +27,10 @@ impurityParticleSource =
                 energy_eV = <initial energy>;
                 phi = <initial phi angle in degrees>;
                 theta = <initial theta angle in degrees>;
-    }
-    ionization = {remains the same}
-    recombination = {reamains the same}
-}
+    };
+    ionization = {remains the same};
+    recombination = {reamains the same};
+};
 ```
 This method is good for testing a system quickly.
 
@@ -66,4 +66,31 @@ def point_source(nP):
     vyy[:] = vy
     vzz[:] = vz
     rootgrp.close()
+```
+The `particleSource.nc` can be implemented in the `setup.cfg` by adding the following block.
+```
+particleSource =
+{
+    ncFileString = "particleSource.nc";
+};
+impurityParticleSource =
+{   method=1;
+    nP = <number of particles>;
+    sourceStrength = <source strength>;
+    Z = <Z value>;
+    source_material_Z = <Z value of surface>;
+    source_material_SurfaceBindingEnergy = <Binding energy of surface>;
+
+	initialConditions = 
+	{
+		impurity_amu = <atomic mass of impurity>;
+		impurity_Z = <Z value of impurity>;
+	        charge = <charge in e>;
+                energy_eV = <initial energy>;
+                phi = <initial phi angle in degrees>;
+                theta = <initial theta angle in degrees>;
+    };
+    ionization = {remains the same};
+    recombination = {reamains the same};
+};
 ```
