@@ -67,7 +67,8 @@ def point_source(nP):
     vzz[:] = vz
     rootgrp.close()
 ```
-The `particleSource.nc` can be implemented in the `setup.cfg` by adding the following block.
+The `particleSource.nc` can be implemented in the `setup.cfg` by adding the following block. The inclusion of `method = 1` ensures the 
+ `particleSource.nc` file is used.
 ```
 particleSource =
 {
@@ -79,8 +80,6 @@ impurityParticleSource =
     sourceStrength = <source strength>;
     Z = <Z value>;
     source_material_Z = <Z value of surface>;
-    source_material_SurfaceBindingEnergy = <Binding energy of surface>;
-
 	initialConditions = 
 	{
 		impurity_amu = <atomic mass of impurity>;
@@ -94,3 +93,4 @@ impurityParticleSource =
     recombination = {reamains the same};
 };
 ```
+
