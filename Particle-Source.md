@@ -339,9 +339,6 @@ vz = np.delete(vz,0)
 ```
 
 This block contains a call to the class `ParticleDistribution` which is listed at the end of the document. The author of this code is Jerome Guterl from General Atomics. 
-### [`ParticleDistribution`](https://github.com/ORNL-Fusion/GITR_processing/wiki/Particle-Source)
-
-
 
 ***
 
@@ -372,7 +369,7 @@ rootgrp.close()
 ***
 
 ***
-### `ParticleDistribution`
+# `ParticleDistribution`
 
 ```ruby
 from typing import Callable
