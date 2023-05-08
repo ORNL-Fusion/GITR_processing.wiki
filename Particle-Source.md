@@ -338,7 +338,41 @@ vy = np.delete(vy,0)
 vz = np.delete(vz,0)
 ```
 
-This block contains a call to the class `ParticleDistribution` which is listed below. The author of this code is Jerome Guterl from General Atomics.
+This block contains a call to the class `ParticleDistribution` which is listed at the end of the document. The author of this code is Jerome Guterl from General Atomics. 
+### [`ParticleDistribution`](https://github.com/ORNL-Fusion/GITR_processing/wiki/Particle-Source)
+
+
+
+***
+
+Last, the `particleSource.nc` file must be created and its variables must be filled.
+```ruby
+#########################################
+#make NetCDF Particle Source file
+#########################################
+
+rootgrp = netCDF4.Dataset("particleSource.nc", "w", format="NETCDF4")
+npp = rootgrp.createDimension("nP", nP)
+xxx = rootgrp.createVariable("x","f8",("nP"))
+yyy = rootgrp.createVariable("y","f8",("nP"))
+zzz = rootgrp.createVariable("z","f8",("nP"))
+vxx = rootgrp.createVariable("vx","f8",("nP"))
+vyy = rootgrp.createVariable("vy","f8",("nP"))
+vzz = rootgrp.createVariable("vz","f8",("nP"))
+xxx[:] = x
+yyy[:] = y
+zzz[:] = z
+vxx[:] = vx
+vyy[:] = vy
+vzz[:] = vz
+rootgrp.close()
+```
+
+
+***
+
+***
+### `ParticleDistribution`
 
 ```ruby
 from typing import Callable
@@ -606,29 +640,4 @@ class ParticleDistribution():
             Var[k] = File.createVariable(k,'f8','nP')
             Var[k][:] = self.Particles[k]
         File.close()
-```
-
-***
-
-Last, the `particleSource.nc` file must be created and its variables must be filled.
-```ruby
-#########################################
-#make NetCDF Particle Source file
-#########################################
-
-rootgrp = netCDF4.Dataset("particleSource.nc", "w", format="NETCDF4")
-npp = rootgrp.createDimension("nP", nP)
-xxx = rootgrp.createVariable("x","f8",("nP"))
-yyy = rootgrp.createVariable("y","f8",("nP"))
-zzz = rootgrp.createVariable("z","f8",("nP"))
-vxx = rootgrp.createVariable("vx","f8",("nP"))
-vyy = rootgrp.createVariable("vy","f8",("nP"))
-vzz = rootgrp.createVariable("vz","f8",("nP"))
-xxx[:] = x
-yyy[:] = y
-zzz[:] = z
-vxx[:] = vx
-vyy[:] = vy
-vzz[:] = vz
-rootgrp.close()
 ```
