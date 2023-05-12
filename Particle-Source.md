@@ -1,3 +1,4 @@
+
 A particle source can be created in the `setup.cfg` file or with an outside code that can write a `particleSource.nc` file that the `setup.cfg` can read from. The script that creates the `particleSource.nc` file is also responsible for finding the sputtered flux and impurity flux of whatever surface and plasma are being analyzed. In the following example, the interaction surface is made up of tungsten (W). 
 
 # Methods
@@ -399,7 +400,9 @@ vy = np.delete(vy,0)
 vz = np.delete(vz,0)
 ```
 
-This block contains a call to the file and class `ParticleDistribution` which is contained at the end of the document. The author of this code is Jerome Guterl from General Atomics. 
+This block contains a call to the file and class `ParticleDistribution` which can be downloaded here: 
+[Particles.zip](https://github.com/ORNL-Fusion/GITR_processing/files/11467425/Particles.zip)
+. The author of this code is Jerome Guterl from General Atomics. 
 
 ***
 
