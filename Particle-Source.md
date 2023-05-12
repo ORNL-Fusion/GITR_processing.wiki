@@ -130,10 +130,18 @@ profiles = netCDF4.Dataset(profiles_file)
 rmrsCoarse = profiles.variables['rmrs_inner_target'][surfW]
 ```
 
+The r and z location of each point on the interaction and noninteraction surface must be listed. 
 
 ```ruby
-R = R[interaction_indices]
-Z = Z[interaction_indices]
+R = np.zeros(len(wall))
+Z = np.zeros(len(wall))
+for i,line in enumerate(wall):
+    point = line.split()
+    R[i] = float(point[0])
+    Z[i] = float(point[1])
+
+R = R[W_fine]
+Z = Z[W_fine]
 
 r1 = R[:-1]
 r2 = R[1:]
