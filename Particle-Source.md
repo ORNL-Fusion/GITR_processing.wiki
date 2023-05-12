@@ -98,8 +98,9 @@ impurityParticleSource =
 # Flux and Energy 
 To determine the yields of sputtering, the particle properties and the surface material must be defined. This starts by defining the interaction material's indices out of the whole geometry. This could be the indices where the divertor is or wherever particle interactions take place.
 
-These values must be user determined as they will be called later in the script. Any .txt files are later written into arrays for use in python with a similar name. 
-```
+These values must be user determined as they will be called later in the script.
+
+```ruby
 nP = <number of particles> 
 surfW = <array of tungsten surface incdices>
 geom = <geometry .cfg file>
@@ -109,9 +110,26 @@ rmrs_fine_file = <r minus r sep .txt file>
 W_fine_file = <tungsten fine indices .txt file>
 ftFile = <ftridynBackground for desired particle>
 configuration = <midpoint,uniform, or random>
+
+#import wall geometry to plot over
+with open(gitr_rz, 'r') as file:
+    wall = file.readlines()
+
+#import refined rmrs at the W surface
+with open(rmrs_fine_file, 'r') as file:
+    rmrs_fine = file.readlines()   
+rmrsFine = np.array(rmrs_fine,dtype='float')
+
+#import W surface indices
+with open(W_fine_file, 'r') as file:
+    W_fine = file.readlines()
+W_fine = np.array(W_fine,dtype='int')
+
+#import coarse rmrs at W surface
+profiles = netCDF4.Dataset(profiles_file)
+rmrsCoarse = profiles.variables['rmrs_inner_target'][surfW]
 ```
 
-Next, the interaction surface must have the angle between its line segments and the major radius defined. This can be done using this script.
 
 ```ruby
 R = R[interaction_indices]
