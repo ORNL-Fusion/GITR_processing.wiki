@@ -23,7 +23,7 @@ r,z, rW,zW, rCoarse, zCoarse, addedPoints = make_geom_<example>.<example_name>(g
 os.remove('gitrGeometry.cfg0')
 shutil.move('gitrGeometry.cfg', '../input/gitrGeometry.cfg')
 
-solps.readEquilibrium(filename = 'assets/<B_feild>.eq', \
+readingEq.readEquilibrium(filename = 'assets/<B_feild>.eq', \
                                     solps_geom = 'assets/b2fgmtry', \
                                     solps_mesh_extra = None, \
                                     plot_variables = 0, \
