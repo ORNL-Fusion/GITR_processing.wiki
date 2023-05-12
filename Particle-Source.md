@@ -151,7 +151,7 @@ z2 = Z[1:]
 
 ***
 
-The following code can be used to estimate the energy and angle of a particle as it reaches a surface. This code uses a repository to determine the electron and ion temperature at each index of the interacted surface which is referred to as `profile`. The sputtering yields and flux can also be found by comparing energies with fractal tridyn tables. 
+The following code can be used to estimate the energy and angle of a particle as it reaches a surface. This code uses `plasmaProfiles.nc` saved as `profiles` to determine the electron and ion temperature at each index of the interacted surface. The sputtering yields and flux can also be found by comparing energies with fractal tridyn tables. 
 
 ```ruby
 def get_incoming_IEADs(q, profiles, surfW, rmrsCoarse, rmrsFine):
@@ -233,7 +233,7 @@ def get_analytic_spyld(surfE, surfA, Z1=6, M1=12, Z2=74, M2=183.84, \
     return Y_0
 ```
 
-The ion charge can be changed to simulate different types of particles. This code also includes `FittingParameters_NonW`, a function that estimates the angle of approach for nitrogen on tungsten. 
+The ion charge can be changed to simulate different types of particles. `FittingParameters_NonW` is function that estimates the angle of approach for nitrogen on tungsten. 
 
 ```ruby
 def FittingParameters_NonW(E):
