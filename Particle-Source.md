@@ -97,21 +97,21 @@ impurityParticleSource =
 # Flux and Energy 
 To determine the yields of sputtering, the particle properties and the surface material must be defined. This starts by defining the interaction material's indices out of the whole geometry. This could be the indices where the divertor is or wherever particle interactions take place.
 
-These values must be user determined as they will be called later in the script.
-```ruby
+These values must be user determined as they will be called later in the script. Any .txt files are later written into arrays for use in python with a similar name. 
+```
 nP = <number of particles> 
-surfW=np.arange(10,24)
-geom = '../input/gitrGeometry.cfg'
-profiles_file = '../input/plasmaProfiles.nc'
-            gitr_rz = 'assets/gitr_rz.txt'
-            rmrs_fine_file = 'assets/rmrs_fine.txt'
-            W_fine_file = 'assets/W_fine.txt'
-            ftDFile = 'assets/ftridynBackgroundD.nc'
-            ftCFile = 'assets/ftridynBackgroundC.nc'
-            configuration = 'random'
-plot_variables = 0
+surfW = <array of tungsten surface incdices>
+geom = <geometry .cfg file>
+profiles_file = <plasma profiles .nc file>
+gitr_rz = <rz .txt file>
+rmrs_fine_file = <r minus r sep .txt file>
+W_fine_file = <tungsten fine indices .txt file>
+ftFile = <ftridynBackground for desired particle>
+configuration = <midpoint,uniform, or random>
+```
 
-Next, the interaction surface must have the angle between its line segments and the major radius defined. This can be done using this script. the angles are measured in radians. 
+Next, the interaction surface must have the angle between its line segments and the major radius defined. This can be done using this script.
+
 ```ruby
 R = R[interaction_indices]
 Z = Z[interaction_indices]
@@ -120,21 +120,7 @@ r1 = R[:-1]
 r2 = R[1:]
 z1 = Z[:-1]
 z2 = Z[1:]
-
-slope = np.zeros(len(r1))
-Alpha = np.zeros(len(r1))
-for i in range(len(r1)):
-    if (r2[i]-r1[i])!=0:
-        slope[i] = (z2[i]-z1[i])/(r2[i]-r1[i])
-        Alpha[i] = np.abs(np.arctan((z2[i]-z1[i]) / (r2[i]-r1[i])))
-    elif (r2[i]-r1[i])==0:
-        slope[i] = 100
-        Alpha[i] = 89.999*np.pi/180
-
-Alpha = np.abs(Alpha) 
-Beta = np.abs(np.pi/2 - Alpha)
 ```
-These angles will be used to determine the ion energy-angular distributions (IEADs) and the location distributions for surface atoms. 
 
 ***
 The following code can be used to estimate the energy and angle of a particle as it reaches a surface. This code uses a repository to determine the electron and ion temperature at each index of the interacted surface which is referred to as `profile`. The ion charge can be changed to simulate different types of particles. This code also includes `FittingParameters_NonW` which is a function that estimates the angle of approach for nitrogen on tungsten. 
@@ -251,7 +237,60 @@ The sputtering yield, incoming flux, and sputtered flux can be determined for ea
 
 ***
 
-The particles must have an initial starting location and starting velocity. Since the location of particles along the wall can vary, there is a portion of the program that can decide whether the distribution of the surface particles in between each line segment is random, uniform, or they all start in the midpoint of the segment. 
+The particles must have an initial starting location and starting velocity. Since the location of particles along the wall can vary, there is a portion of the program that can decide whether the distribution of the surface particles in between each line segment is random, uniform, or they all start in the midpoint of the segment. The functions for these distribution settings are below.
+
+```ruby
+def midpoints(nP,pps_weights,adj,slope,Beta, r1,z1,r2,z2):
+    #get midpoints of coords
+    r_mid = np.zeros(len(r1)-1)
+    z_mid = np.zeros(len(z1)-1)
+    for i in range(len(r1)):
+        r_mid[i] = np.average(np.array([r1[i],r2[i]]))
+        z_mid[i] = np.average(np.array([z1[i],z2[i]]))
+        
+    x = np.zeros(nP)
+    y = np.zeros(nP)
+    z = np.zeros(nP)
+    counter = 0
+    for i in range(len(pps_weights)):
+        x[counter:counter+pps_weights[i]] = r_mid[i] - adj*np.abs(np.cos(Beta[i]))
+        z[counter:counter+pps_weights[i]] = z_mid[i] + np.sign(slope[i]) * adj*np.abs(np.sin(Beta[i]))
+        counter += pps_weights[i]
+
+    return x,y,z
+
+def uniform(nP,pps_weights,adj,slope,Beta, r1,z1,r2,z2):
+    x = np.zeros(nP)
+    y = np.zeros(nP)
+    z = np.zeros(nP)
+    tally = 0
+    for i in range(len(pps_weights)):
+        if pps_weights[i]>0:
+            dr = (r2[i]-r1[i])/pps_weights[i]
+            dz = (z2[i]-z1[i])/pps_weights[i]
+            r_segment = np.linspace(r1[i]+dr/2, r2[i]-dr/2, pps_weights[i])
+            z_segment = np.linspace(z1[i]+dz/2, z2[i]-dz/2, pps_weights[i])
+            
+            x[tally:tally+pps_weights[i]] = r_segment - adj*np.abs(np.cos(Beta[i]))
+            z[tally:tally+pps_weights[i]] = z_segment + np.sign(slope[i]) * adj*np.abs(np.sin(Beta[i]))
+            tally += pps_weights[i]
+
+    return x,y,z
+
+def random(nP,pps_weights,adj,slope,Beta, r1,z1,r2,z2):
+    x = np.zeros(nP)
+    y = np.zeros(nP)
+    z = np.zeros(nP)
+    counter = 0
+    for i in range(len(pps_weights)):
+        for j in range(pps_weights[i]):
+            chi = np.random.rand(1)
+            x[counter+j] = r1[i]+chi*(r2[i]-r1[i]) - adj*np.abs(np.cos(Beta[i]))
+            z[counter+j] = z1[i]+chi*(z2[i]-z1[i]) + np.sign(slope[i]) * adj*np.abs(np.sin(Beta[i]))
+        counter += pps_weights[i]
+
+    return x,y,z
+```
 
 ```ruby
 #########################################
@@ -286,6 +325,19 @@ print('nP_diff should be 0: ', nP_diff)
 #define adjustment into the sheath because particles can't start exactly on the wall
 adj = 1e-7
 
+slope = np.zeros(len(r1))
+Alpha = np.zeros(len(r1))
+for i in range(len(r1)):
+    if (r2[i]-r1[i])!=0:
+        slope[i] = (z2[i]-z1[i])/(r2[i]-r1[i])
+        Alpha[i] = np.abs(np.arctan((z2[i]-z1[i]) / (r2[i]-r1[i])))
+    elif (r2[i]-r1[i])==0:
+        slope[i] = 100
+        Alpha[i] = 89.999*np.pi/180
+
+Alpha = np.abs(Alpha) 
+Beta = np.abs(np.pi/2 - Alpha)
+
 #populate x,y,z with r_mid,0,z_mid
 if configuration == 'random': 
     x,y,z = random(nP,int_weights,adj,slope,Beta, r1,z1,r2,z2)
@@ -301,7 +353,7 @@ else:
 #########################################
 
 # set up vx,vy,vz,E,theta,psi distributions
-PartDist = ParticleDistribution(nP, ListAttr=['vx','vy','vz'])
+PartDist = ParticleDistribution.ParticleDistribution(nP, ListAttr=['vx','vy','vz'])
 
 vx = np.zeros(1)
 vy = np.zeros(1)
@@ -347,7 +399,7 @@ vy = np.delete(vy,0)
 vz = np.delete(vz,0)
 ```
 
-This block contains a call to the class `ParticleDistribution` which is listed at the end of the document. The author of this code is Jerome Guterl from General Atomics. 
+This block contains a call to the file and class `ParticleDistribution` which is contained at the end of the document. The author of this code is Jerome Guterl from General Atomics. 
 
 ***
 
