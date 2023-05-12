@@ -150,7 +150,90 @@ z2 = Z[1:]
 ```
 
 ***
-The following code can be used to estimate the energy and angle of a particle as it reaches a surface. This code uses a repository to determine the electron and ion temperature at each index of the interacted surface which is referred to as `profile`. The ion charge can be changed to simulate different types of particles. This code also includes `FittingParameters_NonW` which is a function that estimates the angle of approach for nitrogen on tungsten. 
+
+The following code can be used to estimate the energy and angle of a particle as it reaches a surface. This code uses a repository to determine the electron and ion temperature at each index of the interacted surface which is referred to as `profile`. The sputtering yields and flux can also be found by comparing energies with fractal tridyn tables. 
+
+```ruby
+def get_incoming_IEADs(q, profiles, surfW, rmrsCoarse, rmrsFine):
+    #extract plasma parameters at the wall indices
+    teCoarse = profiles['te_target'][surfW]
+    tiCoarse = profiles['ti_target'][surfW]
+    
+    #get temp as a function of rmrsCoarse
+    fte = scii.interp1d(rmrsCoarse, teCoarse, fill_value='extrapolate')
+    fti = scii.interp1d(rmrsCoarse, tiCoarse, fill_value='extrapolate')
+    
+    #interpolate temp at points in rmrsFine
+    te = fte(rmrsFine)
+    ti = fti(rmrsFine)
+
+    SimpleEnergyEst = 2*ti+3*te*q
+
+    AngleEst = 70*np.ones(len(SimpleEnergyEst))
+
+    return SimpleEnergyEst, AngleEst
+
+def get_ft_spyld(S, surfE, surfA, ftBFile):
+    #import sputtering yield tables for incident ions on W
+    ftB = netCDF4.Dataset(ftBFile, "r", format="NETCDF4")
+    spyld = ftB.variables['spyld'][S][:]
+    ftE = ftB.variables['E'][:]
+    ftA = ftB.variables['A'][:]
+    
+    surfY = scii.interpn((ftE,ftA), spyld, (surfE,surfA))
+    
+    return surfY
+
+#get sputtering yields for particles from fractal tridyn tables
+spyld = get_ft_spyld(<Ion Charge>, <energy of particle>, <angle of particle>, <fractal tridyn tables>)
+```
+
+The sputtering yields for each particle can also be compared to the analytical sputtering yield.
+
+```ruby
+def get_analytic_spyld(surfE, surfA, Z1=6, M1=12, Z2=74, M2=183.84, \
+                       FitParam='N', Eth=45.3362, lam=0.0921, q=1.4389, mu=2.0225):
+    #this entire function that is simply the Eckstein formula
+    #defaults are for C on W but with fitting parameters, Eth, and Esp for N on W
+    #energies are in eV and angles are in degrees
+    #M1, Z1 are for the projectile
+    #M2, Z2 are for the target
+    #Eth is the threshold energy for any sputtering to occur
+    #Esp is the SBE for self-bombardment
+    #lam, q, mu, f, b, c are fitting parameters from Eckstein tables
+
+    e = 14.399651
+
+    a_L = 0.0529177*((9*np.pi**2/128)**(1/3)) + \
+        (Z1**(2/3) + Z2**(2/3))**-0.5
+
+    epsilon_L = surfE * (M2/(M1+M2)) * (a_L/(Z1*Z2*e**2))
+
+    omega = epsilon_L + 0.1728*np.sqrt(epsilon_L) + \
+        0.008*epsilon_L**0.1504
+
+    snKrC = 0.5*np.log(1+1.2288*epsilon_L)/omega
+    
+    #spyld(E, angle = 0) normal incidence
+    Y_0 = np.zeros(len(surfE))
+    for i,v in enumerate(surfE):
+        if v>=Eth:
+            Y_0[i] = q*snKrC[i]*(v/Eth-1)**mu / \
+                (lam/omega[i] + (v/Eth-1)**mu)
+    
+    #choose basis for fitting parameters for different energies
+    Esp, f, b, c, ThetaMax = FittingParameters_NonW(surfE)
+
+    theta_0 = np.pi - np.arccos(np.sqrt(1/(1+surfE/Esp)))
+
+    #spyld(E,A)    
+    Y = Y_0 * (np.cos((np.pi*surfA/(2*theta_0))**c))**(-f) * \
+        np.exp(b*(1-1/np.cos((np.pi*surfA/(2*theta_0))**c)))
+
+    return Y_0
+```
+
+The ion charge can be changed to simulate different types of particles. This code also includes `FittingParameters_NonW`, a function that estimates the angle of approach for nitrogen on tungsten. 
 
 ```ruby
 def FittingParameters_NonW(E):
@@ -202,47 +285,10 @@ def FittingParameters_NonW(E):
             print('WARNING: TABULAR SPUTTERING FITTING PARAMETERS MISSING')
     return Esp, f, b, c, ThetaMax
 ```
-```ruby
-def get_incoming_IEADs(q, profiles, surfW, rmrsCoarse, rmrsFine):
-    #extract plasma parameters at the wall indices
-    teCoarse = profiles['te_target'][surfW]
-    tiCoarse = profiles['ti_target'][surfW]
-    
-    #get temp as a function of rmrsCoarse
-    fte = scii.interp1d(rmrsCoarse, teCoarse, fill_value='extrapolate')
-    fti = scii.interp1d(rmrsCoarse, tiCoarse, fill_value='extrapolate')
-    
-    #interpolate temp at points in rmrsFine
-    te = fte(rmrsFine)
-    ti = fti(rmrsFine)
-
-    SimpleEnergyEst = 2*ti+3*te*q
-
-    AngleEst = 70*np.ones(len(SimpleEnergyEst))
-
-    return SimpleEnergyEst, AngleEst
-```
 
 ***
 
-The sputtering yields and flux can also be found by comparing energies with fractal tridyn tables. 
-
 ```ruby
-
-def get_ft_spyld(S, surfE, surfA, ftBFile):
-    #import sputtering yield tables for incident ions on W
-    ftB = netCDF4.Dataset(ftBFile, "r", format="NETCDF4")
-    spyld = ftB.variables['spyld'][S][:]
-    ftE = ftB.variables['E'][:]
-    ftA = ftB.variables['A'][:]
-    
-    surfY = scii.interpn((ftE,ftA), spyld, (surfE,surfA))
-    
-    return surfY
-
-#get sputtering yields for particles from fractal tridyn tables
-spyld = get_ft_spyld(<Ion Charge>, <energy of particle>, <angle of particle>, <fractal tridyn tables>)
-
 #get coarse flux profile from background D, C and refine to rmrsFine
 fluxCoarse = np.abs(profiles.variables['flux_inner_target'][<Ion Charge>][<surface of interaction indices>])
 fflux = scii.interp1d(rmrsCoarse,fluxCoarse,fill_value='extrapolate')
