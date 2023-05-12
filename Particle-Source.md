@@ -151,7 +151,7 @@ z2 = Z[1:]
 
 ***
 
-The following code can be used to estimate the energy and angle of a particle as it reaches a surface. This code uses `plasmaProfiles.nc` saved as `profiles` to determine the electron and ion temperature at each index of the interacted surface. The sputtering yields and flux can also be found by comparing energies with fractal tridyn tables. 
+The following code can be used to estimate the energy and angle of a particle as it reaches a surface. This code uses `plasmaProfiles.nc` saved as `profiles` to determine the electron and ion temperature at each index of the interacted surface. The sputtering yields can also be found by comparing energies with fractal tridyn tables. 
 
 ```ruby
 def get_incoming_IEADs(q, profiles, surfW, rmrsCoarse, rmrsFine):
@@ -188,12 +188,12 @@ def get_ft_spyld(S, surfE, surfA, ftBFile):
 spyld = get_ft_spyld(<Ion Charge>, <energy of particle>, <angle of particle>, <fractal tridyn tables>)
 ```
 
-The sputtering yields for each particle can also be compared to the analytical sputtering yield.
+The analytical sputtering yield can be used instead of the fractal tridyn tables. It uses the Eckstein formula to obtain the sputtering yield. 
 
 ```ruby
 def get_analytic_spyld(surfE, surfA, Z1=6, M1=12, Z2=74, M2=183.84, \
                        FitParam='N', Eth=45.3362, lam=0.0921, q=1.4389, mu=2.0225):
-    #this entire function that is simply the Eckstein formula
+    #this entire function is simply the Eckstein formula
     #defaults are for C on W but with fitting parameters, Eth, and Esp for N on W
     #energies are in eV and angles are in degrees
     #M1, Z1 are for the projectile
@@ -233,7 +233,7 @@ def get_analytic_spyld(surfE, surfA, Z1=6, M1=12, Z2=74, M2=183.84, \
     return Y_0
 ```
 
-The ion charge can be changed to simulate different types of particles. `FittingParameters_NonW` is function that estimates the angle of approach for nitrogen on tungsten. 
+The ion charge can be changed to simulate different types of particles. `FittingParameters_NonW` is a function that estimates the angle of approach for nitrogen on tungsten. 
 
 ```ruby
 def FittingParameters_NonW(E):
