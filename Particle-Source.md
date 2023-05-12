@@ -97,6 +97,20 @@ impurityParticleSource =
 # Flux and Energy 
 To determine the yields of sputtering, the particle properties and the surface material must be defined. This starts by defining the interaction material's indices out of the whole geometry. This could be the indices where the divertor is or wherever particle interactions take place.
 
+These values must be user determined as they will be called later in the script.
+```ruby
+nP = <number of particles> 
+surfW=np.arange(10,24)
+geom = '../input/gitrGeometry.cfg'
+profiles_file = '../input/plasmaProfiles.nc'
+            gitr_rz = 'assets/gitr_rz.txt'
+            rmrs_fine_file = 'assets/rmrs_fine.txt'
+            W_fine_file = 'assets/W_fine.txt'
+            ftDFile = 'assets/ftridynBackgroundD.nc'
+            ftCFile = 'assets/ftridynBackgroundC.nc'
+            configuration = 'random'
+plot_variables = 0
+
 Next, the interaction surface must have the angle between its line segments and the major radius defined. This can be done using this script. the angles are measured in radians. 
 ```ruby
 R = R[interaction_indices]
