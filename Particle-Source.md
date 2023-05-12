@@ -10,8 +10,8 @@ impurityParticleSource =
 {
     nP = <number of particles>;
     sourceStrength = <source strength>;
-    Z = <Z value>;
-    source_material_Z = <Z value of surface>;
+    Z = <number of protons>;
+    source_material_Z = <number of protons of surface>;
     source_material_SurfaceBindingEnergy = <Binding energy of surface>;
 
 	initialConditions = 
@@ -23,8 +23,8 @@ impurityParticleSource =
 		energy_eV_y_start = <y starting energy>;
 		energy_eV_z_start = <z starting energy>;
 		impurity_amu = <atomic mass of impurity>;
-		impurity_Z = <Z value of impurity>;
-	        charge = <charge in e>;
+		impurity_Z = <number of protons of impurity>;
+	        charge = <initial charge in e>;
                 energy_eV = <initial energy>;
                 phi = <initial phi angle in degrees>;
                 theta = <initial theta angle in degrees>;
@@ -123,7 +123,7 @@ Beta = np.abs(np.pi/2 - Alpha)
 These angles will be used to determine the ion energy-angular distributions (IEADs) and the location distributions for surface atoms. 
 
 ***
-The following code can be used to estimate the energy and angle of a particle as it reaches a surface. This code uses a repository to determine the electron and ion temperature at each index of the interacted surface which is referred to as `profile`. The ion charge can be changed to simulate different types of particles. This code also includes `FittingParameters_NonW` which is a function that estimates the angle of approach for @@@@@@@@@
+The following code can be used to estimate the energy and angle of a particle as it reaches a surface. This code uses a repository to determine the electron and ion temperature at each index of the interacted surface which is referred to as `profile`. The ion charge can be changed to simulate different types of particles. This code also includes `FittingParameters_NonW` which is a function that estimates the angle of approach for nitrogen on tungsten. 
 
 ```ruby
 def FittingParameters_NonW(E):
@@ -174,7 +174,8 @@ def FittingParameters_NonW(E):
         else:
             print('WARNING: TABULAR SPUTTERING FITTING PARAMETERS MISSING')
     return Esp, f, b, c, ThetaMax
-
+```
+```ruby
 def get_incoming_IEADs(q, profiles, surfW, rmrsCoarse, rmrsFine):
     #extract plasma parameters at the wall indices
     teCoarse = profiles['te_target'][surfW]
@@ -190,15 +191,9 @@ def get_incoming_IEADs(q, profiles, surfW, rmrsCoarse, rmrsFine):
 
     SimpleEnergyEst = 2*ti+3*te*q
 
-    if q<0:
-        Esp, f, b, c, ThetaMax = FittingParameters_NonW(SimpleEnergyEst)
-        AngleEst = ThetaMax
-    else: AngleEst = 70*np.ones(len(SimpleEnergyEst))
+    AngleEst = 70*np.ones(len(SimpleEnergyEst))
 
     return SimpleEnergyEst, AngleEst
-
-#get incoming ion energy and angle estimations where the integer input is z
-energyI, angleI = get_incoming_IEADs(<Ion Charge>, profiles, <surface of interaction indicies>, rmrsCoarse, rmrsFine)
 ```
 
 ***
@@ -231,12 +226,12 @@ sputt_flux = spyld*flux
 
 # find the total sputtered flux
 sputt_flux_total = <Sum of calculated flux>
-print('SPUTT FLUX',len(sputt_flux_total),'\n',sputt_flux_total)
 
 #multiply by area to get the outgoing particles per second
 pps = np.multiply(sputt_flux_total,area)
 pps_weights = nP*pps/np.sum(pps)
 ```
+
 The sputtering yield, incoming flux, and sputtered flux can be determined for each particle type by repeating this process with different ion properties. 
 
 
